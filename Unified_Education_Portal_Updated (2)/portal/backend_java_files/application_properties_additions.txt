@@ -1,0 +1,11 @@
+# =============================================================
+# Spring Boot Mail Configuration (Gmail SMTP)
+# Paste this into your application.properties file
+# =============================================================
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=preethisasikumar28@gmail.com
+spring.mail.password=YOUR_APP_PASSWORD_HERE
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+spring.mail.properties.mail.smtp.starttls.required=true

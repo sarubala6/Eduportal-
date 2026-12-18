@@ -1,0 +1,27 @@
+# Dependencies & Build Outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+target/
+**/target/
+
+# Environment & Secrets
+.env
+**/.env
+.env.*
+!.env.example
+
+# Large Archives, Backups & Temp Files
+*.zip
+*.bak
+~$*
+*.log
+.DS_Store
+Thumbs.db
+
+# Runtime Uploads & Scratch
+uploads/
+**/uploads/
+scratch/
+**/scratch/

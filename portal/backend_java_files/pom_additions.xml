@@ -1,0 +1,6 @@
+<!-- Add this dependency inside <dependencies> ... </dependencies> in your Spring Boot pom.xml -->
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-mail</artifactId>
+</dependency>

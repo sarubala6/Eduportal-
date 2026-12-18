@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: eduportal-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-Test1234}
+      MYSQL_DATABASE: eduportal_auth
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  backend-server:
+    build:
+      context: ./portal
+      dockerfile: Dockerfile
+    container_name: eduportal-backend-gateway
+    environment:
+      - PORT=8080
+      - DB_HOST=mysql
+      - DB_PASSWORD=${DB_PASSWORD:-Test1234}
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend-portal:
+    build:
+      context: ./portal
+    container_name: eduportal-frontend-ui
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8080/api
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend-server
+
+volumes:
+  mysql_data:
